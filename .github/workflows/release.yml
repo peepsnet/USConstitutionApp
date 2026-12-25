@@ -22,9 +22,10 @@ concurrency:
   group: release
 
 env:
-  # SHA-256 of the certificate that signed v3.0.0. Android only installs an update that is signed
-  # with the same key as the installed app, so an APK signed with any other key is not published.
-  SIGNING_CERT_SHA256: 485db19acea2a66a6fa0cf0834534c309baf696f2e3e98b5c9dc7468640f7f07
+  # SHA-256 of the signing certificate for every release after v3.0.0 (that one used an older key).
+  # Android only installs an update that is signed with the same key as the installed app, so an APK
+  # signed with any other key is not published.
+  SIGNING_CERT_SHA256: 3cc472adffb4aeb6c207f7a5f9dba2a3f70a1f0a71149fda5501b120c6de8e65
 
 jobs:
   release:
@@ -162,6 +163,8 @@ jobs:
             if [ -n "$NOTES" ]; then printf '%s\n\n' "$NOTES"; fi
             echo "**Install**"
             echo "Download \`$APK\` below and open it on your Android phone (Android 8.0 or newer)."
+            echo
+            echo "If you have version 3.0.0, uninstall it first. It was signed with an older key, so Android cannot update it. Uninstalling clears your bookmarks and settings. Later versions update normally."
             echo
             echo "**Verify the download**"
             echo "- APK SHA-256: \`$(sha256sum "$APK" | cut -d' ' -f1)\`"
