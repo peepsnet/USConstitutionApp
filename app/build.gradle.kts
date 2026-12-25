@@ -24,6 +24,9 @@ val releaseKeyPassword = signingSetting("keyPassword", "KEY_PASSWORD")
 val canSignRelease = listOf(releaseStoreFile, releaseStorePassword, releaseKeyAlias, releaseKeyPassword)
     .all { !it.isNullOrBlank() }
 
+// The one place to change for a new release. The release workflow reads this line.
+val appVersion = "3.0.0"
+
 android {
     namespace = "com.example.usconstitution"
     compileSdk = 36
@@ -32,8 +35,10 @@ android {
         applicationId = "com.example.usconstitution"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "3.0.0"
+        // 3.1.2 becomes 30102, so a higher version always gets a higher code.
+        versionCode = appVersion.split(".").map(String::toInt)
+            .let { (major, minor, patch) -> major * 10000 + minor * 100 + patch }
+        versionName = appVersion
     }
 
     signingConfigs {

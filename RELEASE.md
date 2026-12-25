@@ -4,7 +4,31 @@ The app builds as a debug APK with no setup (`gradlew assembleDebug`). A release
 install on other phones, attach to a GitHub Release, or upload to Google Play must be signed with a
 key that only you hold.
 
-## The easy way: `build-release.ps1`
+## On GitHub: the Release workflow
+
+1. Raise `appVersion` in `app/build.gradle.kts` (for example to `3.0.1`) and get that onto `main`.
+2. Open [Actions > Release](https://github.com/peepsnet/USConstitutionApp/actions/workflows/release.yml),
+   press **Run workflow** and, if you like, type what changed.
+
+It builds and signs the APK, checks that it is signed with the same key as earlier releases, tags the
+commit `v3.0.1` and publishes a GitHub Release with `US-Constitution-3.0.1.apk` attached.
+
+The Build workflow also runs on every pull request and every push to `main`. It checks that the app
+builds and keeps the debug APK for 14 days as a download on the run's page.
+
+### One-time setup
+
+The Release workflow needs your signing key, as two
+[repository secrets](https://github.com/peepsnet/USConstitutionApp/settings/secrets/actions).
+GitHub encrypts them and never shows them again.
+
+* `KEYSTORE_BASE64`: the key file as text. This PowerShell command copies it to the clipboard:
+
+      [Convert]::ToBase64String([IO.File]::ReadAllBytes("$env:USERPROFILE\keys\us-constitution-release.jks")) | Set-Clipboard
+
+* `KEYSTORE_PASSWORD`: the password you chose when the key was created.
+
+## On your computer: `build-release.ps1`
 
 Run it in a PowerShell window, from the project folder:
 
@@ -30,8 +54,10 @@ APK that will not install. `gradlew bundleRelease` builds the `.aab` bundle that
 
 ## Before each new version
 
-* Raise `versionCode` by 1 in `app/build.gradle.kts` for every release, and update `versionName`.
-* Tag the commit (for example `v3.0.1`) and attach the APK to a GitHub Release.
+* Raise `appVersion` in `app/build.gradle.kts`. `versionName` and `versionCode` both come from it. Use
+  three numbers, and keep the last two below 100.
+* Run the Release workflow. If you build on your computer instead, tag the commit (for example `v3.0.1`)
+  and attach the APK to a GitHub Release as `US-Constitution-3.0.1.apk`.
 
 ## Before publishing on Google Play
 
