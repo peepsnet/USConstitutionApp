@@ -88,6 +88,25 @@ jobs:
           distribution: temurin
           java-version: 17
 
+      # Takes seconds, where a wrong password would otherwise only show up at the end of the build.
+      - name: Check the signing key and password
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEYSTORE_FILE: ${{ runner.temp }}/release.jks
+        run: |
+          trap 'rm -f "$KEYSTORE_FILE"' EXIT
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode --ignore-garbage > "$KEYSTORE_FILE"
+          if ! result=$(keytool -list -keystore "$KEYSTORE_FILE" -alias release -storepass:env KEYSTORE_PASSWORD 2>&1); then
+            echo "$result"
+            if grep -q "password was incorrect" <<< "$result"; then
+              echo "::error::KEYSTORE_PASSWORD does not open the signing key. Enter that secret again, with no space or line break after it."
+            else
+              echo "::error::Could not read the signing key. Copy KEYSTORE_BASE64 again as described in RELEASE.md."
+            fi
+            exit 1
+          fi
+
       - name: Build the signed APK
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
