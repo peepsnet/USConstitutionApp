@@ -13,8 +13,10 @@ key that only you hold.
 It builds and signs the APK, checks that it is signed with the same key as earlier releases, tags the
 commit `v3.0.1` and publishes a GitHub Release with `US-Constitution-3.0.1.apk` attached.
 
-The Build workflow also runs on every pull request and every push to `main`. It checks that the app
-builds and keeps the debug APK for 14 days as a download on the run's page.
+To check that the app builds without releasing it, run
+[Actions > Build](https://github.com/peepsnet/USConstitutionApp/actions/workflows/build.yml) the same
+way. It runs only when you start it, on the branch you pick, and keeps the debug APK for 14 days as a
+download on the run's page. You do not need it before a release: the Release workflow does its own build.
 
 ### One-time setup
 
