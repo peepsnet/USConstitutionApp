@@ -6,12 +6,18 @@ key that only you hold.
 
 ## On GitHub: the Release workflow
 
-1. Raise `appVersion` in `app/build.gradle.kts` (for example to `3.0.1`) and get that onto `main`.
-2. Open [Actions > Release](https://github.com/peepsnet/USConstitutionApp/actions/workflows/release.yml),
-   press **Run workflow** and, if you like, type what changed.
+Open [Actions > Release](https://github.com/peepsnet/USConstitutionApp/actions/workflows/release.yml),
+press **Run workflow**, choose the kind of release and, if you like, type what changed.
 
-It builds and signs the APK, checks that it is signed with the same key as earlier releases, tags the
-commit `v3.0.1` and publishes a GitHub Release with `US-Constitution-3.0.1.apk` attached.
+| Kind  | Use it for                    | Example        |
+|-------|-------------------------------|----------------|
+| patch | fixes and small text changes  | 3.0.0 to 3.0.1 |
+| minor | new features or documents     | 3.0.1 to 3.1.0 |
+| major | a big change to the app       | 3.1.0 to 4.0.0 |
+
+It counts up from the last release, builds and signs the APK, checks that it is signed with the same key
+as earlier releases, saves the new version on `main`, and publishes a GitHub Release (for example
+`v3.0.1` with `US-Constitution-3.0.1.apk` attached).
 
 To check that the app builds without releasing it, run
 [Actions > Build](https://github.com/peepsnet/USConstitutionApp/actions/workflows/build.yml) the same
@@ -56,13 +62,10 @@ APK that will not install. `gradlew bundleRelease` builds the `.aab` bundle that
 
 ## Before each new version
 
-* Raise `appVersion` in `app/build.gradle.kts`. `versionName` and `versionCode` both come from it. Use
-  three numbers, and keep the last two below 100.
-* Run the Release workflow. If you build on your computer instead, tag the commit (for example `v3.0.1`)
-  and attach the APK to a GitHub Release as `US-Constitution-3.0.1.apk`.
-* The installed app finds the update through that release (`Update.kt`), so the tag must be the
-  `versionName` with a `v` in front, the release must have one `.apk` attached, and it must not be a
-  draft or a pre-release. The APK must be signed with the same key as before.
+* With the Release workflow there is nothing to prepare: it sets the version.
+* If you build on your computer instead, raise `appVersion` in `app/build.gradle.kts` (`versionName` and
+  `versionCode` both come from it; use three numbers and keep the last two below 100), tag the commit (for
+  example `v3.0.1`) and attach the APK to a GitHub Release as `US-Constitution-3.0.1.apk`.
 
 ## Before publishing on Google Play
 
