@@ -52,6 +52,10 @@ Run it in a PowerShell window, from the project folder:
 **Back up the `.jks` file and its password.** If you lose either you cannot publish updates to the
 app: Android only installs an update that is signed with the same key as the installed version.
 
+The key was replaced after 3.0.0, so 3.0.0 has to be uninstalled before a later version can be installed.
+If the key ever changes again, put the new certificate's SHA-256 in `SIGNING_CERT_SHA256` in
+`.github/workflows/release.yml`; the Release workflow refuses to publish with any other key.
+
 ## Other ways to give Gradle the key
 
 * `keystore.properties` in the project root (copy `keystore.properties.example`; it is git-ignored), or
