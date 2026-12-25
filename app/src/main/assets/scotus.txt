@@ -449,6 +449,21 @@ It is undoubtedly true that all citizens capable of bearing arms constitute the 
 
 Text source: Legal Information Institute, Cornell Law School.
 
+# Sonzinsky v. United States – March 29, 1937
+Justice Harlan Fiske Stone, for a unanimous Court. 300 U.S. 506 (1937). A firearms dealer was convicted of doing business without paying the $200 annual tax imposed by the National Firearms Act of 1934. The Court upheld the tax as a valid use of Congress's power to tax, even if it also discouraged the sale of certain weapons. The opinion does not discuss the Second Amendment. This is an excerpt.
+
+…Petitioner does not deny that Congress may tax his business as a dealer in firearms. He insists that the present levy is not a true tax, but a penalty imposed for the purpose of suppressing traffic in a certain noxious type of firearms, the local regulation of which is reserved to the states because not granted to the national government. To establish its penal and prohibitive character, he relies on the amounts of the tax imposed by section 2 on dealers, manufacturers, and importers, and of the tax imposed by section 3 on each transfer of a 'firearm,' payable by the transferor. The cumulative effect on the distribution of a limited class of firearms, of relatively small value, by the successive imposition of different taxes, one on the business of the importer or manufacturer, another on that of the dealer, and a third on the transfer to a buyer, is said to be prohibitive in effect and to disclose unmistakably the legislative purpose to regulate rather than to tax.
+
+The case is not one where the statute contains regulatory provisions related to a purported tax in such a way as has enabled this Court to say in other cases that the latter is a penalty resorted to as a means of enforcing the regulations. Nor is the subject of the tax described or treated as criminal by the taxing statute. Here section 2 contains no regulation other than the mere registration provisions, which are obviously supportable as in aid of a revenue purpose. On its face it is only a taxing measure, and we are asked to say that the tax, by virtue of its deterrent effect on the activities taxed, operates as a regulation which is beyond the congressional power.
+
+Every tax is in some measure regulatory. To some extent it interposes an economic impediment to the activity taxed as compared with others not taxed. But a tax is not any the less a tax because it has a regulatory effect; and it has long been established that an Act of Congress which on its face purports to be an exercise of the taxing power is not any the less so because the tax is burdensome or tends to restrict or suppress the thing taxed.
+
+Inquiry into the hidden motives which may move Congress to exercise a power constitutionally conferred upon it is beyond the competency of courts. They will not undertake, by collateral inquiry as to the measure of the regulatory effect of a tax, to ascribe to Congress an attempt, under the guise of taxation, to exercise another power denied by the Federal Constitution.
+
+Here the annual tax of $200 is productive of some revenue. We are not free to speculate as to the motives which moved Congress to impose it, or as to the extent to which it may operate to restrict the activities taxed. As it is not attended by an offensive regulation, and since it operates as a tax, it is within the national taxing power.
+
+Text source: Legal Information Institute, Cornell Law School.
+
 # District of Columbia v. Heller – June 26, 2008
 Justice Antonin Scalia, for the Court (5–4). 554 U.S. 570 (2008). The Court held that the Second Amendment protects an individual's right to keep firearms in the home for self-defense and struck down the District of Columbia's handgun ban. This is an excerpt from the majority opinion and from Justice Stevens's dissent.
 
