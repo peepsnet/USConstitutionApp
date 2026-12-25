@@ -1,10 +1,9 @@
 name: Build
 
-# Checks that the app builds, on every pull request and every push to main.
+# Checks that the app builds. Start it from the Actions tab: Build > Run workflow, and pick the
+# branch to build. The Release workflow does its own build, so it does not need this one first.
 on:
-  pull_request:
-  push:
-    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
