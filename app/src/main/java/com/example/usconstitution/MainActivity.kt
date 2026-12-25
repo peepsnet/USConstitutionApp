@@ -259,6 +259,8 @@ fun App(
     val previous = if (index > 0) siblings[index - 1] else null
     val next = if (index in 0 until siblings.size - 1) siblings[index + 1] else null
 
+    LaunchedEffect(Unit) { Updater.checkOnLaunch(context) }
+
     BackHandler(enabled = showAbout) { showAbout = false }
     BackHandler(enabled = part != null && !showAbout) { selected = null }
 
@@ -296,6 +298,7 @@ fun App(
     if (showAppearance) {
         AppearanceDialog(appearance, onAppearance, onDismiss = { showAppearance = false })
     }
+    UpdateDialog()
 }
 
 // ---- Shared pieces -------------------------------------------------------------------------
@@ -805,7 +808,7 @@ fun ReaderScreen(
 
 private val aboutSections = listOf(
     "About this app" to
-        "US Constitution, version 3.0.0. A searchable, easy-to-navigate reference to the " +
+        "A searchable, easy-to-navigate reference to the " +
         "Constitution of the United States, broken down by article and amendment.",
     "Credit to the original app" to
         "This app is a ground-up rebuild, for current versions of Android, of the app " +
@@ -874,6 +877,7 @@ private val aboutSections = listOf(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AboutScreen(onBack: () -> Unit) {
+    val context = LocalContext.current
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
@@ -895,6 +899,12 @@ fun AboutScreen(onBack: () -> Unit) {
                 .padding(horizontal = 20.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
+            Text(
+                "US Constitution, version ${installedVersion(context)}",
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.padding(top = 12.dp),
+            )
+            FilledTonalButton(onClick = { Updater.checkNow(context) }) { Text("Check for updates") }
             for ((heading, text) in aboutSections) {
                 Text(
                     heading,

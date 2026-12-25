@@ -32,6 +32,9 @@ runs on Android 8.0 and up).
 Search, bookmarks, swipe between entries, light/dark themes with six accent colors, and a zoom
 that is remembered separately for each display (useful on very large screens).
 
+The app looks for a new version in this repository's GitHub Releases when it opens, at most once a day,
+and asks before downloading anything. You can also check from the About screen.
+
 ## Credit
 
 This app is a rebuild of **"United States Constitution!"** (version 2.0.3) by **Ken Hunt**, first released
@@ -48,7 +51,7 @@ libraries and others).
   everything else is the entry's body. Entry titles look like `Name – Month D, YYYY`; a group whose
   titles all carry a year is shown in date order. Group names are listed in `GROUP_ORDER`
   (`Constitution.kt`) and given an icon in `groupIcon` (`Theme.kt`).
-* `app/src/main/java/com/example/usconstitution/` — the app (`MainActivity.kt`, `Constitution.kt`, `Theme.kt`).
+* `app/src/main/java/com/example/usconstitution/` — the app (`MainActivity.kt`, `Constitution.kt`, `Theme.kt`, `Update.kt`).
 * `RELEASE.md` — how to build a signed release.
 
 ## Build

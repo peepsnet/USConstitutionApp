@@ -60,9 +60,14 @@ APK that will not install. `gradlew bundleRelease` builds the `.aab` bundle that
   three numbers, and keep the last two below 100.
 * Run the Release workflow. If you build on your computer instead, tag the commit (for example `v3.0.1`)
   and attach the APK to a GitHub Release as `US-Constitution-3.0.1.apk`.
+* The installed app finds the update through that release (`Update.kt`), so the tag must be the
+  `versionName` with a `v` in front, the release must have one `.apk` attached, and it must not be a
+  draft or a pre-release. The APK must be signed with the same key as before.
 
 ## Before publishing on Google Play
 
+* Remove the update check (`Update.kt`, its uses in `MainActivity.kt`, and its permissions and provider in
+  the manifest). Google Play does not allow apps to update themselves; it updates them for you.
 * Change `applicationId` in `app/build.gradle.kts` (currently `com.example.usconstitution`). Google Play
   rejects `com.example` ids. Pick a reverse-domain id you control and keep it forever.
 * Use Play App Signing (the default for new apps): Google holds the final signing key and your key
