@@ -24,7 +24,7 @@ val releaseKeyPassword = signingSetting("keyPassword", "KEY_PASSWORD")
 val canSignRelease = listOf(releaseStoreFile, releaseStorePassword, releaseKeyAlias, releaseKeyPassword)
     .all { !it.isNullOrBlank() }
 
-// The one place to change for a new release. The release workflow reads this line.
+// The Release workflow raises this line. There is no need to edit it by hand.
 val appVersion = "3.0.0"
 
 android {
