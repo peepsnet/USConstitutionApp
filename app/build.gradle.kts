@@ -25,7 +25,7 @@ val canSignRelease = listOf(releaseStoreFile, releaseStorePassword, releaseKeyAl
     .all { !it.isNullOrBlank() }
 
 // The Release workflow raises this line. There is no need to edit it by hand.
-val appVersion = "3.0.0"
+val appVersion = "3.1.0"
 
 android {
     namespace = "com.example.usconstitution"
